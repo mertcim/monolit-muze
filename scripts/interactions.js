@@ -244,7 +244,7 @@
       if (!a || !modal) return;
       lastTrigger = triggerEl || null;
 
-      setText(fields.cat, (DATA.ERA_LABELS[a.era] || "") + " · " + a.year);
+      setText(fields.cat, (DATA.ERA_LABELS[a.era] || "") + ", " + a.year);
       setText(fields.title, a.title);
       setText(fields.artist, a.artist);
       if (fields.img) {
@@ -331,7 +331,7 @@
         t.textContent = a.title;
         const m = document.createElement("span");
         m.className = "search-hit__meta";
-        m.textContent = a.artist + " · " + a.year + " · " + a.location;
+        m.textContent = a.artist + ", " + a.year;
         text.appendChild(t);
         text.appendChild(m);
         btn.appendChild(text);
@@ -447,7 +447,7 @@
         title.textContent = item.art.title;
         const meta = document.createElement("span");
         meta.className = "tour-item__meta";
-        meta.textContent = item.art.artist + " · " + item.art.year;
+        meta.textContent = item.art.artist + ", " + item.art.year;
         text.appendChild(title);
         text.appendChild(meta);
         btn.appendChild(text);
@@ -508,12 +508,11 @@
           timeZone: "Europe/Istanbul",
           hour: "2-digit",
           minute: "2-digit",
-          second: "2-digit",
           hour12: false
         }).format(new Date());
-        clockEl.textContent = "IST // " + formatted;
+        clockEl.textContent = "İstanbul'da saat " + formatted;
       } catch (_err) {
-        clockEl.textContent = "IST // YEREL";
+        clockEl.textContent = "";
       }
     }
     updateClock();

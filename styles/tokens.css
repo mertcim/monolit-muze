@@ -1,39 +1,47 @@
 /* ==========================================================================
    MONOLİT // DİJİTAL MÜZE — Tasarım Değişkenleri
-   Saf siyah zemin, beyaz yazı, gri ikincil metin ve çok az kullanılan
-   tek bir vurgu: Rönesans altını. Renk asıl olarak eserlerin kendisinden gelir.
+   "Kapanıştan sonra müze": koyu yeşil galeri duvarı, künye kâğıdı rengi yazı,
+   çerçevelerden gelen pirinç. Renkler müzenin kendi malzemesinden seçildi;
+   asıl renk yine eserlerden gelir.
    ========================================================================== */
 
 :root {
-  /* Yüzeyler */
-  --bg: #000000;
-  --bg-raised: #0c0c0c;
-  --bg-card: #121212;
-  --bg-card-hover: #1a1a1a;
-  --bg-light: #f2f0eb;
+  /* Yüzeyler: galeri duvarı */
+  --bg: #17201b;          /* duvar */
+  --bg-deep: #0f1612;     /* niş: daha derin bölümler, alt kısım */
+  --bg-raised: #1c2721;
+  --bg-card: #22302a;     /* kadife: kartlar, pencereler */
+  --bg-card-hover: #2a3a33;
+  --bg-light: #ece6d8;
 
-  /* Yazı */
-  --ink: #ffffff;
-  --ink-2: #a3a3a3;
-  --ink-3: #6b6b6b;
-  --ink-dark: #0a0a0a;
-  --ink-dark-2: #55524c;
+  /* Yazı: künye kâğıdı ve kurşun kalem */
+  --ink: #ece6d8;
+  --ink-2: #b4bcb5;
+  --ink-3: #8b968e;
+  --ink-dark: #17201b;
+  --ink-dark-2: #4a554e;
 
-  /* Vurgu: Rönesans altını */
-  --gold: #d6b26e;
+  /* Vurgu: çerçeve pirinci (değişken adı eski kodla uyum için "gold" kaldı) */
+  --gold: #c2a36b;
+
+  /* Çerçeve: pervaz ve içteki pirinç şerit */
+  --frame-wood: #0b100d;
+  --frame-fillet: rgba(194, 163, 107, 0.75);
 
   /* Çizgiler */
-  --line: rgba(255, 255, 255, 0.12);
-  --line-strong: rgba(255, 255, 255, 0.28);
-  --line-dark: rgba(10, 10, 10, 0.14);
+  --line: rgba(236, 230, 216, 0.13);
+  --line-strong: rgba(236, 230, 216, 0.3);
+  --line-dark: rgba(23, 32, 27, 0.16);
 
-  /* Cam (blur) yüzey */
-  --glass: rgba(18, 18, 18, 0.72);
+  /* Buzlu cam yüzey (duvar renginde) */
+  --glass: rgba(23, 32, 27, 0.78);
 
-  /* Yazı tipleri (yerel / sistem — harici font isteği yok) */
-  --font-sans: "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Instrument Serif", "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, monospace;
+  /* Yazı tipi: tek aile. Sitka boyuta göre kendini ayarlar (optik boyut);
+     Apple'da Iowan Old Style / Palatino, Android'de Noto Serif devreye girer. */
+  --font-serif: "Sitka Text", "Sitka", "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", Georgia, serif;
+  --font-sans: var(--font-serif);
+  /* Eskiden monospace olan küçük sayaçlar artık aynı serif, eşit genişlikte rakamlarla */
+  --font-mono: var(--font-serif);
 
   /* Akışkan yazı ölçeği */
   --text-xs: clamp(0.72rem, 0.69rem + 0.12vw, 0.8rem);
@@ -52,8 +60,9 @@
 
   /* Yerleşim */
   --gutter: clamp(1.1rem, 3.2vw, 3rem);
-  --radius: 14px;
-  --radius-lg: 22px;
+  /* Eserler keskin köşeli (tablolar yuvarlak olmaz); arayüz yüzeyleri hafif yumuşak */
+  --radius: 4px;
+  --radius-lg: 6px;
   --maxw: 1440px;
 }
 
@@ -78,7 +87,9 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: var(--text-base);
-  line-height: 1.5;
+  line-height: 1.6; /* serif gövde metni biraz daha geniş satır aralığı ister */
+  font-optical-sizing: auto;
+  font-variant-numeric: oldstyle-nums proportional-nums;
   background-color: var(--bg);
   color: var(--ink);
   overflow-x: hidden;
@@ -130,7 +141,14 @@ a {
 em {
   font-family: var(--font-serif);
   font-style: italic;
-  font-weight: 400;
+  font-weight: inherit;
+}
+
+/* Sayaçlar ve tarih aralıkları hizalı dursun */
+.filmstrip__counter,
+.anatomy__hud,
+.preloader-meter {
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .sr-only {

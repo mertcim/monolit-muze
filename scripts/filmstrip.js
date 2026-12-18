@@ -11,6 +11,11 @@
     return v < min ? min : v > max ? max : v;
   }
 
+  // Yumuşak başlayıp yumuşak biten geçiş (0 → 1)
+  function ease(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
   function pad2(n) {
     return n < 10 ? "0" + n : String(n);
   }
@@ -73,7 +78,7 @@
         stepBtns[i].classList.toggle("is-active", i === activeIdx);
       }
       if (counter) {
-        counter.textContent = "ESER " + pad2(activeIdx + 1) + " / " + pad2(frames.length) + " · " + Math.round(progress * 100) + "%";
+        counter.textContent = (activeIdx + 1) + " / " + frames.length;
       }
       currentActive = activeIdx;
     }
@@ -191,7 +196,7 @@
       if (rings[0]) rings[0].style.transform = "rotate(" + (p * 120).toFixed(1) + "deg)";
       if (rings[1]) rings[1].style.transform = "rotate(" + (-p * 180).toFixed(1) + "deg)";
       if (hudDeg) {
-        hudDeg.textContent = "AÇI: " + Math.round(-14 + p * 26) + "° · KATMAN: " + Math.round(p * 100) + "%";
+        hudDeg.textContent = "Katman " + Math.min(4, Math.floor(p * 4) + 1) + " / 4";
       }
 
       const activeIdx = Math.min(steps.length - 1, Math.floor(p * steps.length));
@@ -213,8 +218,10 @@
 
     function update() {
       const rect = arcStage.getBoundingClientRect();
-      const centerDist = (global.innerHeight * 0.72 - rect.top) / Math.max(1, global.innerHeight * 0.65);
-      const fan = clamp(centerDist, 0, 1);
+      // Yelpaze, sahne ekranın altından girerken açılmaya başlar ve sahnenin üstü
+      // ekranın %45'ine geldiğinde tamamen açıktır; bölüme tam denk gelindiğinde hepsi açık görünür.
+      const openP = (global.innerHeight * 1.0 - rect.top) / Math.max(1, global.innerHeight * 0.55);
+      const fan = ease(clamp(openP, 0, 1));
 
       const mid = (cards.length - 1) / 2;
       const spreadX = global.innerWidth < 720 ? 58 : 138;

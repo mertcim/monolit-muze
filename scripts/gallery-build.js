@@ -79,13 +79,15 @@
 
       const body = el("div", "film-frame__body");
       const top = el("div");
-      top.appendChild(el("span", "film-frame__tag", a.year + " · " + data.ERA_LABELS[a.era]));
-      top.appendChild(el("h3", "film-frame__title", a.title));
+      // Duvar künyesi düzeni: dönem, ressam, eser adı ve yılı, kısa açıklama
+      top.appendChild(el("span", "film-frame__tag", data.ERA_LABELS[a.era]));
       top.appendChild(el("p", "film-frame__artist", a.artist));
+      top.appendChild(el("h3", "film-frame__title", a.title));
+      top.appendChild(el("p", "art-year", a.year));
       top.appendChild(el("p", "film-frame__desc", a.short));
       body.appendChild(top);
 
-      const more = el("button", "link-arrow", "Eseri incele →");
+      const more = el("button", "link-arrow", "Hikâyesini oku");
       more.type = "button";
       more.setAttribute("data-artwork", a.id);
       more.setAttribute("data-cursor", "open");
@@ -158,10 +160,11 @@
         card.appendChild(media);
 
         const body = el("div", "art-card__body");
-        body.appendChild(el("span", "art-card__meta", a.artist + " · " + a.year));
+        body.appendChild(el("span", "art-card__meta", a.artist));
         body.appendChild(el("h3", "art-card__title", a.title));
+        body.appendChild(el("p", "art-year", a.year));
         body.appendChild(el("p", "art-card__desc", a.short));
-        body.appendChild(el("span", "art-card__cta", "İncele →"));
+        body.appendChild(el("span", "art-card__cta", "Hikâyesini oku"));
         card.appendChild(body);
 
         grid.appendChild(card);
@@ -185,7 +188,7 @@
       if (!a) return;
       const fig = el("figure", "arc-card");
       fig.appendChild(makeImg(a.img, a.title));
-      fig.appendChild(el("figcaption", "arc-card__caption", pad2(i + 1) + " · " + a.title));
+      fig.appendChild(el("figcaption", "arc-card__caption", a.title));
       arc.appendChild(fig);
     });
   }
@@ -208,12 +211,16 @@
     sticky.appendChild(media);
 
     const info = el("div", "reveal__info");
-    info.appendChild(el("span", "reveal__kicker", "Ara durak " + pad2(r + 1) + " · " + data.ERA_LABELS[a.era]));
+    // Duvar künyesi: ressam, eser adı ve yılı, açıklama; teknik ve müze ayrı satırlarda
+    info.appendChild(el("p", "reveal__artist", a.artist));
     info.appendChild(el("h2", "reveal__title", a.title));
-    info.appendChild(el("p", "reveal__artist", a.artist + " · " + a.year));
+    info.appendChild(el("p", "art-year reveal__year", a.year));
     info.appendChild(el("p", "reveal__text", a.short));
-    info.appendChild(el("p", "reveal__meta", a.technique + " · " + a.location));
-    const more = el("button", "link-arrow", "Eseri incele →");
+    const meta = el("p", "reveal__meta", a.technique);
+    meta.appendChild(document.createElement("br"));
+    meta.appendChild(document.createTextNode(a.location));
+    info.appendChild(meta);
+    const more = el("button", "link-arrow", "Hikâyesini oku");
     more.type = "button";
     more.setAttribute("data-artwork", a.id);
     more.setAttribute("data-cursor", "open");

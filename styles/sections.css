@@ -16,7 +16,7 @@
   height: 100vh;
   height: 100svh;
   overflow: hidden;
-  background: #000;
+  background: var(--bg);
 }
 
 .hero__canvas {
@@ -415,14 +415,16 @@ body.is-ready .hero__title-inner {
   min-width: 240px;
   min-height: 0;
   padding: var(--pad);
-  background: #050505;
+  background: var(--bg-deep);
 }
 
+/* Görsel kutusu tablonun kendisi kadar olsun ki çerçeve tablonun etrafına otursun */
 .film-frame__img {
-  width: 100%;
-  height: 100%;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
-  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.6));
 }
 
 .film-frame__code {
@@ -622,7 +624,7 @@ body.is-ready .hero__title-inner {
   position: absolute;
   margin: 0;
   overflow: hidden;
-  background: #050505;
+  background: var(--bg-deep);
   will-change: clip-path;
 }
 
@@ -729,11 +731,17 @@ body.is-ready .hero__title-inner {
 }
 
 /* 3) AŞAĞIDA: eser alt kısımda yükselir, bilgiler yukarıda */
+/* Tablo alttan yükselir; künye tablonun üst kenarına yaslanır (aşağıdaki .reveal__info) */
+.reveal--bottom {
+  --b-bottom: clamp(80px, 10vh, 110px); /* tablonun alttan boşluğu */
+  --b-height: 54%;                      /* tablonun yüksekliği */
+}
+
 .reveal--bottom .reveal__media {
   left: var(--gutter);
   right: var(--gutter);
-  bottom: clamp(80px, 10vh, 110px);
-  height: 56%;
+  bottom: var(--b-bottom);
+  height: var(--b-height);
   border-radius: var(--radius-lg);
 }
 
@@ -744,7 +752,10 @@ body.is-ready .hero__title-inner {
 .reveal--bottom .reveal__info {
   left: var(--gutter);
   right: var(--gutter);
-  top: clamp(72px, 10vh, 110px);
+  /* Künye tablonun hemen üstünde durur ve yukarı doğru büyür: tabloyla tek bir bütün,
+     üstünde de nefes alacak boşluk kalır */
+  top: auto;
+  bottom: calc(var(--b-bottom) + var(--b-height) + 36px);
   max-width: none;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -753,30 +764,19 @@ body.is-ready .hero__title-inner {
   row-gap: 8px;
 }
 
-.reveal--bottom .reveal__kicker,
-.reveal--bottom .reveal__title,
-.reveal--bottom .reveal__artist {
-  grid-column: 1;
-}
+/* Üç satırlık künye: solda ressam / eser adı / tarih, sağda açıklama / teknik / düğme */
+.reveal--bottom .reveal__artist { grid-column: 1; grid-row: 1; }
+.reveal--bottom .reveal__title  { grid-column: 1; grid-row: 2; }
+.reveal--bottom .reveal__year   { grid-column: 1; grid-row: 3; align-self: start; }
 
-.reveal--bottom .reveal__text,
-.reveal--bottom .reveal__meta,
+.reveal--bottom .reveal__text   { grid-column: 2; grid-row: 1; align-self: end; }
+.reveal--bottom .reveal__meta   { grid-column: 2; grid-row: 2; align-self: end; }
+
 .reveal--bottom .link-arrow {
   grid-column: 2;
-}
-
-.reveal--bottom .reveal__text {
-  grid-row: 1 / span 2;
-  align-self: end;
-}
-
-.reveal--bottom .reveal__meta {
   grid-row: 3;
-}
-
-.reveal--bottom .link-arrow {
-  grid-row: 4;
   justify-self: start;
+  align-self: end;
 }
 
 /* 4) SAĞDA: eser sağ yarıda, bilgiler solda */
@@ -880,8 +880,8 @@ body.is-ready .hero__title-inner {
   display: grid;
   place-items: center;
   aspect-ratio: 4 / 3;
-  padding: 22px;
-  background: #050505;
+  padding: 28px;
+  background: var(--bg-deep);
   overflow: hidden;
 }
 
@@ -1151,9 +1151,7 @@ body.is-ready .hero__title-inner {
 .arc-card img {
   width: 100%;
   aspect-ratio: 3 / 4;
-  border-radius: 10px;
   object-fit: cover;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
 }
 
 .arc-card__caption {
@@ -1403,16 +1401,23 @@ body.is-ready .hero__title-inner {
   }
 
   .reveal--bottom .reveal__media {
+    top: auto;
     left: 0;
     right: 0;
     bottom: 0;
-    height: 50%;
+    height: 46%;
     border-radius: 0;
   }
 
   .reveal--bottom .reveal__info {
     display: flex;
-    top: 76px;
+    top: 96px; /* üst barın altında kalmasın */
+    bottom: auto;
+  }
+
+  /* Telefonda künye alt alta, hepsi sola hizalı (masaüstü ızgara hizası burada geçersiz) */
+  .reveal--bottom .reveal__info > * {
+    align-self: flex-start;
   }
 
   .reveal__title {
@@ -1480,5 +1485,140 @@ body.is-ready .hero__title-inner {
 
   .arc-gallery__stage {
     height: 340px;
+  }
+}
+
+/* ==========================================================================
+   ÇERÇEVELER — tasarımın tek cesur öğesi.
+   Her tablo, koyu bir pervaz ve içinde ince bir pirinç şeritle asılır;
+   köşeler keskindir. Arayüz (düğmeler, menüler) yuvarlak kalır, böylece
+   eser ile arayüz birbirinden ayrışır.
+   ========================================================================== */
+.film-frame__img,
+.art-card__media img,
+.arc-card img,
+.case-modal__media {
+  border-radius: 0;
+  outline: 1px solid var(--frame-fillet);
+  outline-offset: -6px;
+  box-shadow:
+    0 0 0 6px var(--frame-wood),
+    0 0 0 7px rgba(194, 163, 107, 0.3),
+    0 22px 46px rgba(0, 0, 0, 0.5);
+}
+
+/* Kartlarda dikey tablolar (Mona Lisa gibi) kutudan taşmasın: ızgara satırı kesin
+   yükseklikte olunca görselin max-height: 100% kuralı çalışır, tablo sığar. */
+.art-card__media,
+.film-frame__media {
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Ara duraklarda eser perde gibi açıldığı için (clip-path) dış gölge kırpılır;
+   çerçeve bu yüzden görselin içine, kenarına çizilir. */
+.reveal--left .reveal__media,
+.reveal--right .reveal__media,
+.reveal--bottom .reveal__media {
+  border-radius: 0;
+}
+
+.reveal--left .reveal__media::after,
+.reveal--right .reveal__media::after,
+.reveal--bottom .reveal__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0 0 0 12px var(--frame-wood),
+    inset 0 0 0 13px var(--frame-fillet);
+  pointer-events: none;
+}
+
+/* Mona Lisa yığını: en alttaki panel katmanı bütün yığının çerçevesini taşır */
+.anatomy__layer {
+  border-radius: 0;
+}
+
+.anatomy__layer--panel {
+  box-shadow:
+    0 0 0 6px var(--frame-wood),
+    0 0 0 7px rgba(194, 163, 107, 0.3),
+    0 30px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   BAŞLIK YAZISI — Sitka serif için ayar.
+   Eski düz yazı tipine göre sıkıştırılmış harf aralıkları serifte harfleri
+   birbirine yapıştırıyordu; başlıklar artık hafif sıkı ve yarı kalın.
+   ========================================================================== */
+.big-title,
+.preloader-frame,
+.menu-overlay__title,
+.case-modal__title,
+.footer-wordmark,
+.hero__title,
+.manifesto__lines,
+.manifesto__stats strong,
+.index-row__title,
+.filmstrip__title,
+.film-frame__title,
+.reveal__title,
+.salon__no,
+.salon__title,
+.art-card__title,
+.anatomy-step__title,
+.config-metric__val {
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+/* En büyük iki başlık: biraz daha sıkı, satırlar birbirine yakın */
+.hero__title,
+.footer-wordmark {
+  letter-spacing: -0.02em;
+}
+
+/* Künyede ressam adı başlığın üstünde, sakin ve okunaklı */
+.reveal__artist,
+.film-frame__artist {
+  font-style: normal;
+  font-family: var(--font-serif);
+  color: var(--ink-2);
+}
+
+/* Tarih: eser adının hemen altında, ayrı satırda, düz ve sakin */
+.art-year {
+  margin: 0;
+  color: var(--ink-2);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-style: normal;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.2;
+}
+
+.art-card__body .art-year,
+.film-frame__body .art-year {
+  margin-top: -4px;
+  font-size: var(--text-base);
+}
+
+/* Eser adları müze künyelerindeki gibi italik */
+.reveal__title,
+.film-frame__title,
+.art-card__title,
+.case-modal__title {
+  font-style: italic;
+}
+
+/* Telefonda çerçeve biraz incelir */
+@media (max-width: 760px) {
+  .reveal--left .reveal__media::after,
+  .reveal--right .reveal__media::after,
+  .reveal--bottom .reveal__media::after {
+    box-shadow:
+      inset 0 0 0 7px var(--frame-wood),
+      inset 0 0 0 8px var(--frame-fillet);
   }
 }

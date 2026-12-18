@@ -109,7 +109,7 @@
 
     function render() {
       pending = false;
-      ctx.fillStyle = "#000";
+      ctx.fillStyle = "#17201b"; // galeri duvarı (tokens.css --bg)
       ctx.fillRect(0, 0, w, h);
 
       const f = frameRect;
@@ -132,7 +132,8 @@
       const k3 = ease(clamp((intro - 0.4) / 0.6, 0, 1));
 
       // 1) Dikey ve yatay ana eksenler
-      ctx.strokeStyle = "rgba(255,255,255," + (0.09 * fade).toFixed(3) + ")";
+      // Çizgiler duvara pirinçle çizilmiş gibi (194,163,107 = --gold)
+      ctx.strokeStyle = "rgba(194,163,107," + (0.16 * fade).toFixed(3) + ")";
       seg(cx, 0, cx, h, k1);
       seg(f.x, 0, f.x, h, k1);
       seg(f.x + f.w, h, f.x + f.w, 0, k1);
@@ -140,7 +141,7 @@
       seg(w, f.y + f.h * 0.75, f.x + f.w, f.y + f.h * 0.75, k1);
 
       // 2) Köşegenler: ekranın köşelerinden çerçevenin merkezine
-      ctx.strokeStyle = "rgba(255,255,255," + (0.08 * fade).toFixed(3) + ")";
+      ctx.strokeStyle = "rgba(194,163,107," + (0.13 * fade).toFixed(3) + ")";
       seg(0, 0, cx, cy, k2);
       seg(w, 0, cx, cy, k2);
       seg(0, h, cx, cy, k2);
@@ -152,7 +153,7 @@
       arc(cx, cy + r * 0.62, r, k2);
 
       // 4) Sol üstte ve sağ altta altın oran bölmeleri
-      ctx.strokeStyle = "rgba(255,255,255," + (0.12 * fade).toFixed(3) + ")";
+      ctx.strokeStyle = "rgba(194,163,107," + (0.22 * fade).toFixed(3) + ")";
       const gh = f.h * 0.42;
       const gw = gh * PHI;
       goldenSubdivide(f.x - gw, f.y + f.h * 0.28 - gh, gw, gh, 0, 6, k3);

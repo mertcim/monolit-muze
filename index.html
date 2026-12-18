@@ -54,10 +54,25 @@
       </button>
     </div>
     <div class="top-bar__right">
-      <button id="music-btn" type="button" class="music-btn" aria-pressed="false" title="Arka plan müziğini aç" data-cursor="select">
-        <span class="music-btn__bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
-        <span id="music-label" class="music-btn__label">Müzik</span>
-      </button>
+      <!-- Müzik: düğme küçük bir panel açar (çal/durdur, ses, parça seçimi) -->
+      <div class="music">
+        <button id="music-btn" type="button" class="music-btn" aria-expanded="false" aria-controls="music-panel" title="Müzik panelini aç" data-cursor="select">
+          <span class="music-btn__bars" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span id="music-label" class="music-btn__label">Müzik</span>
+        </button>
+        <div id="music-panel" class="music-panel" role="dialog" aria-label="Arka plan müziği" hidden>
+          <div class="music-panel__head">
+            <button id="music-toggle" type="button" class="music-panel__toggle" aria-pressed="false">Çal</button>
+            <p id="music-now" class="music-panel__now">Müzik kapalı</p>
+          </div>
+          <label class="music-panel__volume" for="music-volume">
+            <span>Ses</span>
+            <input id="music-volume" type="range" min="0" max="100" step="1" value="12">
+            <output id="music-volume-value" for="music-volume">%12</output>
+          </label>
+          <ul id="music-list" class="music-panel__list" aria-label="Parçalar"></ul>
+        </div>
+      </div>
       <a href="#configurator" class="nav-link nav-link--plain" data-target="#configurator">Kişisel Tur</a>
       <button id="hero-cta-film" type="button" class="pill-btn" data-cursor="explore">Koridora Gir</button>
     </div>
@@ -95,16 +110,16 @@
           </h1>
         </div>
         <div class="hero__caption">
-          <span>23 başyapıt · 5 salon · 1434 — 1942</span>
+          <span>1434'ten 1942'ye, beş salonda 23 başyapıt</span>
           <span class="scroll-cue"><span class="scroll-cue__bar"></span>Kaydırın</span>
         </div>
         <div id="hero-reveal-info" class="reveal__info hero__info">
-          <span class="reveal__kicker">Açılış eseri · Modern Çağ</span>
+          <p class="reveal__artist">Edward Hopper</p>
           <h2 class="reveal__title">Gece Kuşları</h2>
-          <p class="reveal__artist">Edward Hopper · 1942</p>
+          <p class="art-year reveal__year">1942</p>
           <p class="reveal__text">Gece yarısı ıssız bir caddede, floresan ışığıyla parlayan bir lokantada oturan dört yabancı.</p>
-          <p class="reveal__meta">Tuval üzerine yağlı boya · Art Institute of Chicago, Chicago</p>
-          <button type="button" class="link-arrow" data-artwork="gece-kuslari">Eseri incele →</button>
+          <p class="reveal__meta">Tuval üzerine yağlı boya<br>Art Institute of Chicago</p>
+          <button type="button" class="link-arrow" data-artwork="gece-kuslari">Hikâyesini oku</button>
         </div>
       </div>
     </section>
@@ -131,12 +146,12 @@
     <section id="salon-index" class="salon-index" aria-labelledby="index-title">
       <div class="salon-index__head">
         <span class="section-kicker">İçindekiler</span>
-        <h2 id="index-title" class="big-title">Beş salon, <em>beş</em> yüzyıl.</h2>
+        <h2 id="index-title" class="big-title">Beş salon, beş yüzyıl.</h2>
       </div>
       <!-- Satırlar scripts/gallery-build.js tarafından üretilir -->
       <ol id="salon-index-list" class="salon-index__list"></ol>
       <a href="#filmstrip" class="index-row index-row--feature" data-target="#filmstrip" data-cursor="explore">
-        <span class="index-row__no">→</span>
+        <span class="index-row__no"></span>
         <span class="index-row__title">Ya da hepsini sırayla yürüyün: Zaman Koridoru</span>
         <span class="index-row__years">1434 — 1942</span>
         <span class="index-row__count">23 eser</span>
@@ -155,7 +170,7 @@
             <h2 id="filmstrip-title" class="filmstrip__title">1434'ten 1942'ye, kaydırdıkça yürüyün.</h2>
           </div>
           <div class="filmstrip__side">
-            <div id="filmstrip-counter" class="filmstrip__counter">ESER 01 / 23 · 0%</div>
+            <div id="filmstrip-counter" class="filmstrip__counter">1 / 23</div>
             <!-- Koridoru beklemeden geçmek için: bir sonraki bölüme atlar -->
             <a href="#durak-meninas" class="filmstrip__skip" data-target="#durak-meninas" data-cursor="open">Koridoru atla <span aria-hidden="true">↓</span></a>
           </div>
@@ -199,15 +214,15 @@
             <div class="anatomy__layer anatomy__layer--varnish"><img src="assets/art/mona-lisa.jpg" alt="Katman 4: vernikli, bugünkü Mona Lisa" decoding="async"></div>
           </div>
           <div class="anatomy__hud">
-            <span>MONA LİSA // 77 × 53 CM</span>
-            <span id="anatomy-hud-deg">AÇI: -14° · KATMAN: 0%</span>
+            <span>Mona Lisa, 77 × 53 cm, kavak paneli</span>
+            <span id="anatomy-hud-deg">Katman 1 / 4</span>
           </div>
         </div>
 
         <div class="anatomy__steps">
           <div>
             <span class="section-kicker">Bir tablonun anatomisi</span>
-            <h2 id="anatomy-title" class="big-title">Mona Lisa'yı <em>katman</em> katman açın.</h2>
+            <h2 id="anatomy-title" class="big-title">Mona Lisa'yı katman katman açın.</h2>
           </div>
 
           <article class="anatomy-step is-active">
@@ -243,7 +258,7 @@
     <!-- PORTRE YELPAZESİ -->
     <section id="portreler" class="arc-gallery" aria-labelledby="arc-title">
       <span class="section-kicker">Portre yelpazesi</span>
-      <h2 id="arc-title" class="big-title">Bize <em>bakan</em> yüzler.</h2>
+      <h2 id="arc-title" class="big-title">Bize bakan yüzler.</h2>
       <div id="arc-gallery-stage" class="arc-gallery__stage"></div>
     </section>
 
@@ -252,7 +267,7 @@
       <div class="configurator__grid">
         <div>
           <span class="section-kicker">Kişisel tur</span>
-          <h2 id="config-title" class="big-title">Size <em>özel</em> bir rota.</h2>
+          <h2 id="config-title" class="big-title">Size özel bir rota.</h2>
           <p class="config-lead">Dönemi, ruh hâlini ve ayırabileceğiniz süreyi seçin; size uygun eserlerden kronolojik bir rota oluşturalım.</p>
 
           <div class="config-group">
@@ -279,9 +294,9 @@
           <div class="config-group">
             <span class="config-group__label">03 / Süre</span>
             <div class="config-tiles">
-              <button type="button" class="config-tile is-selected" data-group="length" data-val="3" aria-pressed="true" data-cursor="select">Kısa · 3 eser</button>
-              <button type="button" class="config-tile" data-group="length" data-val="6" aria-pressed="false" data-cursor="select">Orta · 6 eser</button>
-              <button type="button" class="config-tile" data-group="length" data-val="10" aria-pressed="false" data-cursor="select">Uzun · 10 eser</button>
+              <button type="button" class="config-tile is-selected" data-group="length" data-val="3" aria-pressed="true" data-cursor="select">Kısa, 3 eser</button>
+              <button type="button" class="config-tile" data-group="length" data-val="6" aria-pressed="false" data-cursor="select">Orta, 6 eser</button>
+              <button type="button" class="config-tile" data-group="length" data-val="10" aria-pressed="false" data-cursor="select">Uzun, 10 eser</button>
             </div>
           </div>
         </div>
@@ -304,8 +319,8 @@
     <div class="footer-wordmark">Beş Yüzyıl Müzesi</div>
     <div class="footer-row">
       <span>MONOLİT Dijital Müze — kamu malı eserlerden oluşan bir seçki</span>
-      <span id="istanbul-clock">IST // --:--:--</span>
-      <span>Görseller: Wikimedia Commons · Public domain</span>
+      <span id="istanbul-clock">İstanbul, --:--</span>
+      <span>Görseller ve müzikler Wikimedia Commons'tan, kamu malı</span>
       <button id="footer-back-top" type="button" class="nav-link">Başa dön ↑</button>
     </div>
   </footer>
@@ -317,15 +332,15 @@
       <button id="menu-close-btn" type="button" class="close-pill">Kapat [ESC]</button>
     </div>
     <ul class="menu-overlay__list">
-      <li><a href="#salon-index" class="menu-overlay__item menu-overlay__link" data-target="#salon-index"><span class="menu-overlay__title">İçindekiler</span><span class="menu-overlay__idx">00</span></a></li>
+      <li><a href="#salon-index" class="menu-overlay__item menu-overlay__link" data-target="#salon-index"><span class="menu-overlay__title">İçindekiler</span><span class="menu-overlay__idx">5 salon</span></a></li>
       <li><a href="#filmstrip" class="menu-overlay__item menu-overlay__link" data-target="#filmstrip"><span class="menu-overlay__title">Zaman Koridoru</span><span class="menu-overlay__idx">23 eser</span></a></li>
       <li><a href="#salon-ronesans" class="menu-overlay__item menu-overlay__link" data-target="#salon-ronesans"><span class="menu-overlay__title">Rönesans</span><span class="menu-overlay__idx">01</span></a></li>
       <li><a href="#salon-barok" class="menu-overlay__item menu-overlay__link" data-target="#salon-barok"><span class="menu-overlay__title">Barok ve Altın Çağ</span><span class="menu-overlay__idx">02</span></a></li>
       <li><a href="#salon-romantik" class="menu-overlay__item menu-overlay__link" data-target="#salon-romantik"><span class="menu-overlay__title">Romantizm ve Ötesi</span><span class="menu-overlay__idx">03</span></a></li>
       <li><a href="#salon-isik" class="menu-overlay__item menu-overlay__link" data-target="#salon-isik"><span class="menu-overlay__title">Işığın Peşinde</span><span class="menu-overlay__idx">04</span></a></li>
       <li><a href="#salon-modern" class="menu-overlay__item menu-overlay__link" data-target="#salon-modern"><span class="menu-overlay__title">Moderne Açılan Kapı</span><span class="menu-overlay__idx">05</span></a></li>
-      <li><a href="#anatomy" class="menu-overlay__item menu-overlay__link" data-target="#anatomy"><span class="menu-overlay__title">Bir Tablonun Anatomisi</span><span class="menu-overlay__idx">◎</span></a></li>
-      <li><a href="#configurator" class="menu-overlay__item menu-overlay__link" data-target="#configurator"><span class="menu-overlay__title">Kişisel Tur</span><span class="menu-overlay__idx">→</span></a></li>
+      <li><a href="#anatomy" class="menu-overlay__item menu-overlay__link" data-target="#anatomy"><span class="menu-overlay__title">Bir Tablonun Anatomisi</span><span class="menu-overlay__idx">Mona Lisa</span></a></li>
+      <li><a href="#configurator" class="menu-overlay__item menu-overlay__link" data-target="#configurator"><span class="menu-overlay__title">Kişisel Tur</span><span class="menu-overlay__idx">3–10 eser</span></a></li>
     </ul>
   </div>
 
