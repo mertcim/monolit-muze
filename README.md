@@ -1,55 +1,73 @@
-# MONOLİT // Dijital Müze
+# MONOLİT // Digital Museum
 
-**Beş Yüzyıl Müzesi** — 1434'ten 1942'ye uzanan 23 başyapıtı kaydırdıkça gezdiren, Türkçe anlatımlı,
-interaktif bir dijital müze. Harici kütüphane, çerez, izleyici ya da reklam yok; site yalnızca kendi
-dosyalarından oluşur.
+**Five Centuries Museum**: an interactive digital museum that takes you through 23 masterpieces,
+from 1434 to 1942, as you scroll. The site itself is in Turkish. It uses no external libraries,
+cookies, trackers or ads; everything is served from its own files.
 
-## Salonlar
+**Live:** https://mertcim.github.io/monolit-muze/
 
-1. **Açılış** — Siyah zeminde kendini çizen altın oran geometrisi; kaydırdıkça çerçeve büyür, Edward Hopper'ın
-   *Gece Kuşları* tam ekrana açılır ve bilgileri tablonun içinden yükselir.
-2. **Bu müze neden var?** — Kaydırdıkça satır satır aydınlanan giriş metni.
-3. **Salon İndeksi** — Rönesans, Barok, Romantizm, Işık ve Modern Çağ salonlarına hızlı geçiş.
-4. **Ara duraklar** — Bölümler arasında dört farklı biçimde açılan eserler: tam ekran (*Atina Okulu*),
-   soldan (*Las Meninas*), aşağıdan (*Medusa'nın Salı*) ve sağdan (*Sisli Deniz Üzerindeki Gezgin*).
-5. **Zaman Koridoru** — Dikey kaydırma, 23 eserlik yatay bir zaman şeridine dönüşür; "Koridoru atla" düğmesiyle geçilebilir.
-6. **Dönem Salonları** — Her dönemin eserleri kart ızgarasında; her eserin hikâyesi ve "Biliyor muydunuz?" notu.
-7. **Bir Tablonun Anatomisi** — Mona Lisa'yı katman katman açın: kavak paneli, Raffaello'nun 1504 civarında
-   yaptığı ilk hal çizimi, sfumato ve vernik.
-8. **Portreler** ve **Kişisel Tur** — Dönem, ruh hâli ve süre seçerek size özel bir rota oluşturun.
+## Halls
 
-Ayrıca: eser arama (`/` tuşu), kısık sesli klasik müzik (Bach ve Beethoven), telefon uyumlu tasarım.
+1. **Opening**: Golden-ratio geometry draws itself in brass on a dark gallery-green wall. As you
+   scroll, the frame grows, Edward Hopper's *Nighthawks* fills the screen and its wall label rises
+   from inside the painting.
+2. **Why this museum?**: An introduction that lights up line by line as you scroll.
+3. **Hall index**: Quick access to the Renaissance, Baroque, Romanticism, Light and Modern halls.
+4. **Interludes**: Artworks between sections that open in four different ways: full screen
+   (*The School of Athens*), from the left (*Las Meninas*), from below (*The Raft of the Medusa*)
+   and from the right (*Wanderer above the Sea of Fog*).
+5. **Time corridor**: Vertical scrolling turns into a horizontal timeline of all 23 works; a
+   "skip corridor" button lets you pass it.
+6. **Period halls**: Each period's works in framed cards, with the story behind each work and a
+   "Did you know?" note.
+7. **Anatomy of a painting**: Peel back the *Mona Lisa* layer by layer: the poplar panel, Raphael's
+   c. 1504 drawing of its early state, sfumato and varnish.
+8. **Portraits** and **Personal tour**: A fan of portraits, and a custom route built from the period,
+   mood and length you choose.
 
-## Yerelde açmak
+Also: artwork search (`/` key), mobile-friendly layout, and quiet classical music (Bach and
+Beethoven) with a panel for play/pause, volume and track choice.
+
+## Design
+
+A museum after closing time: a dark gallery-green wall (`#17201b`), brass accents (`#c2a36b`),
+paintings in wooden frames with a brass fillet, and the Sitka serif throughout. Wall labels follow
+museum convention: artist, title in italics, then the year on its own line.
+
+## Run locally
 
 ```powershell
 python serve.py
 ```
 
-Ardından tarayıcıda `http://127.0.0.1:8088/` adresini açın. Sunucu yalnızca bu bilgisayardan erişilebilir.
+Then open `http://127.0.0.1:8088/` in your browser. The server only accepts connections from this
+computer.
 
-## Testler
+## Tests
 
 ```powershell
 python tests/run_tests.py
 ```
 
-Görsel ve müzik dosyalarının imzalarını, eser verisinin bütünlüğünü, dış bağlantı olmadığını,
-güvenlik politikasını (CSP) ve yerel sunucunun güvenlik başlıklarını denetler.
+Checks image and audio file signatures, artwork data integrity, the absence of external links, the
+Content Security Policy (CSP) and the local server's security headers.
 
-## Klasör yapısı
+## Project structure
 
-- `index.html` — Sayfa iskeleti ve katı Content-Security-Policy
-- `styles/` — `tokens.css` (renk ve yazı), `layout.css` (üst bar, menüler, pencereler), `sections.css` (salonlar)
-- `scripts/data.js` — 23 eserin Türkçe bilgileri; **eser eklemek için burayı düzenleyin**
-- `scripts/gallery-build.js` — Kartları, koridoru ve ara durakları veriden üretir
-- `scripts/smooth-scroll.js`, `canvas-hero.js`, `filmstrip.js`, `reveals.js` — Kaydırma efektleri
-- `scripts/audio.js` — Arka plan müziği · `scripts/interactions.js` — Menü, arama, eser penceresi, tur
-- `assets/art/`, `assets/audio/` — Görseller ve müzikler
-- `serve.py` — Yerel önizleme sunucusu · `tests/run_tests.py` — Testler
+- `index.html`: Page skeleton and strict Content Security Policy
+- `styles/`: `tokens.css` (colors and type), `layout.css` (top bar, menus, dialogs),
+  `sections.css` (halls)
+- `scripts/data.js`: Turkish texts for the 23 works; **edit this file to add artworks**
+- `scripts/gallery-build.js`: Builds the cards, corridor and interludes from the data
+- `scripts/smooth-scroll.js`, `canvas-hero.js`, `filmstrip.js`, `reveals.js`: Scroll effects
+- `scripts/audio.js`: Background music and music panel
+- `scripts/interactions.js`: Menu, search, artwork dialog, personal tour
+- `assets/art/`, `assets/audio/`: Images and music
+- `serve.py`: Local preview server
+- `tests/run_tests.py`: Tests
 
-## Kaynaklar ve telif
+## Sources and copyright
 
-Tablo görselleri ve müzik kayıtları Wikimedia Commons'tan alınmıştır; lisansları ve kaynakları
-[`CREDITS.md`](CREDITS.md) dosyasındadır. *Gece Kuşları* (Edward Hopper, 1942) ABD'de kamu malıdır;
-diğer ülkelerdeki durumu için `CREDITS.md`'deki nota bakın.
+Painting images and music recordings come from Wikimedia Commons; licenses and sources are listed
+in [`CREDITS.md`](CREDITS.md). *Nighthawks* (Edward Hopper, 1942) is in the public domain in the
+United States; for its status in other countries, see the note in `CREDITS.md`.
